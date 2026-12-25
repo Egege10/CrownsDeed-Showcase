@@ -1,69 +1,71 @@
 # Crown's Deed
 
-Loş bir tavernanın masasında geçen, 2-4 kişilik fantastik bir masa oyunu. Zar at, toprak al, elf yurdunu Mabet'e dönüştür ve rakiplerini iflasa sürükle.
+A fantasy board game for 2-4 players, set on a dimly lit tavern table. Roll the dice, claim land, grow an elven dwelling into a Sanctuary and drive your rivals into bankruptcy.
 
-Unreal Engine 5.8 ile geliştiriliyor (C++ ve Blueprint). Oyun henüz yapım aşamasında.
+Built with Unreal Engine 5.8 (C++ and Blueprint). The game is still in development, and its interface is currently in Turkish.
 
-> Bu depo bir tanıtımdır: oyunun C++ kaynak kodunu, Blender üretim betiklerini ve oyun görüntülerini içerir. Harita, Blueprint, model ve hazır paketler burada olmadığı için depo tek başına derlenip çalıştırılamaz.
+> This is a showcase repository. It contains the game's C++ source code, Python asset-generation scripts and screenshots. The map, Blueprints, models and third-party asset packs are not included, so it cannot be built or run on its own.
 
-![Oyun tahtası](docs/gorseller/tahta.jpg)
+![The game board](docs/gorseller/tahta.jpg)
 
-| Kurulum | Kader kartı | Mabet |
+| Game setup | Fate card | Sanctuary |
 |---|---|---|
-| ![Kurulum ekranı](docs/gorseller/kurulum.jpg) | ![Kraliyet Ödülü kartı](docs/gorseller/kart.jpg) | ![Mabet ve Narbash figürü](docs/gorseller/mabet.jpg) |
+| ![Game setup screen](docs/gorseller/kurulum.jpg) | ![Royal Reward card](docs/gorseller/kart.jpg) | ![A Sanctuary with the Narbash figure behind it](docs/gorseller/mabet.jpg) |
 
-## Nasıl oynanır
+## How to play
 
-1. Oyuncu sayısını, adları, renkleri ve figürleri seç: Golem, Greystone, Narbash ya da Wukong.
-2. Herkes 1.500 altınla başlar. Sıran gelince **ZAR AT** düğmesine ya da **Space** tuşuna bas.
-3. Sahipsiz mülkü satın alabilir ya da pas geçebilirsin. Başkasının mülkünde kira ödersin.
-4. Kendi mülküne döndükçe onu geliştir: bayrak, üç seviye ev ve sonunda Mabet.
-5. Parası biten iflas eder ve mülkleri yeniden satışa çıkar. Masada kalan son oyuncu kazanır.
+1. Choose the number of players, then names, colors and figures: Golem, Greystone, Narbash or Wukong.
+2. Everyone starts with 1,500 gold. On your turn, click **ZAR AT** (Roll Dice) or press **Space**.
+3. Buy an unowned property or pass. Pay rent when you land on someone else's.
+4. Each time you return to your own property you can develop it: a banner, three levels of house and finally a Sanctuary.
+5. A player who runs out of gold goes bankrupt, and their properties go back on the market. The last player at the table wins.
 
-### Kareler
+### Spaces
 
-| Kare | Etkisi |
+| Space | In-game name | Effect |
+|---|---|---|
+| Property | Mülk | Can be bought and developed, and earns rent |
+| Guild | Lonca | A special property that can be bought |
+| Orb of Fate | Kader Küresi | Draws a card with even odds: Angels' Grace (good) or Pit of Misfortune (bad) |
+| Feast | Ziyafet | Raises the rent of one property |
+| Treasure Chest | Hazine Sandığı | Gives 100, 150 or 200 gold |
+| Tax | Vergi | Takes a payment for the royal treasury |
+| Starting Shrine | Başlangıç Sunağı | Gives gold to players who pass it |
+| Arena | Arena | Applies a random arena card for now; a dice duel is planned |
+| Dark Dungeon | Karanlık Zindan | Landing here is just a visit; some cards lock you up |
+| Mystic Journey | Mistik Yolculuk | A rest stop for now; teleportation is planned |
+
+## Status
+
+- [x] 2-4 players on one computer
+- [x] Property, rent, card and bankruptcy rules
+- [x] Online foundation: the rules run on the host's computer
+- [ ] Online play with room codes, and reconnecting after a dropped connection (in progress)
+- [ ] Player candles, Dungeon, Mystic Journey and Arena duel
+- [ ] Sound effects and building sparkles
+
+## Source code
+
+The rules run only on the host's computer. Players send requests, and the results are replicated to every screen. Games played on a single computer use the same code.
+
+Class and function names are in Turkish.
+
+| File | Responsibility |
 |---|---|
-| Mülk | Satın alınır, geliştirilir, kira getirir |
-| Lonca | Satın alınabilen özel mülk |
-| Kader Küresi | Yarı yarıya şansla Meleklerin Lütfu (iyi) ya da Musibet Çukuru (kötü) kartı çektirir |
-| Ziyafet | Bir mülkün kirasını yükseltir |
-| Hazine Sandığı | 100, 150 ya da 200 altın verir |
-| Vergi | Hazineye ödeme yaptırır |
-| Başlangıç Sunağı | Üstünden geçene altın verir |
-| Arena | Şimdilik rastgele bir arena kartı uygular; zar düellosu planlanıyor |
-| Karanlık Zindan | Uğrayan ziyaretçidir; bazı kartlar seni buraya kapatır |
-| Mistik Yolculuk | Şimdilik mola yeri; ışınlanma planlanıyor |
+| [`PiyonKontrol`](Source/MunoPoly/PiyonKontrol.cpp) | Player pawn: turn flow, dice, movement, space effects and balance |
+| [`SiraYonetici`](Source/MunoPoly/SiraYonetici.cpp) | Player list, turn order and end of game |
+| [`OyunModu`](Source/MunoPoly/OyunModu.cpp) | Game mode: accepts connecting players |
+| [`KareVerisi`](Source/MunoPoly/KareVerisi.cpp) | Board space: ownership, rent and buildings |
+| [`TahtaDizici`](Source/MunoPoly/TahtaDizici.cpp) | Data and layout of the 40-space board |
+| [`TekZar`](Source/MunoPoly/TekZar.cpp) | Physics-based die |
+| [`KartGosterici`](Source/MunoPoly/KartGosterici.cpp) | Card draw animation |
+| [`KameraYonetici`](Source/MunoPoly/KameraYonetici.cpp) | Board, dice and pawn cameras |
+| [`KurulumEkrani`](Source/MunoPoly/KurulumEkrani.cpp) | Setup and game over screens |
 
-## Durum
+The Python scripts in `SourceArt` generate the card decks, dice tray, parchment textures, angel wing emblem and elven building.
 
-- [x] Aynı bilgisayarda 2-4 oyuncu
-- [x] Mülk, kira, kart ve iflas kuralları
-- [x] Online oyunun temeli: kurallar oyunu kuranın bilgisayarında çalışır
-- [ ] Oda koduyla online bağlantı ve kopan oyuncunun geri dönüşü (yapılıyor)
-- [ ] Oyuncu mumları, Zindan, Mistik Yolculuk ve Arena düellosu
-- [ ] Ses efektleri ve bina ışıltıları
+The project started under the name MunoPoly, and the C++ module still carries it.
 
-## Kaynak kod
+## Rights
 
-Kurallar yalnızca oyunu kuranın bilgisayarında çalışır. Oyuncular istek yollar, sonuç bütün ekranlara dağıtılır. Aynı bilgisayarda oynanan oyun da aynı kodu kullanır.
-
-| Dosya | Görev |
-|---|---|
-| [`PiyonKontrol`](Source/MunoPoly/PiyonKontrol.cpp) | Tur akışı, zar, yürüyüş, kare etkileri ve bakiye |
-| [`SiraYonetici`](Source/MunoPoly/SiraYonetici.cpp) | Oyuncu listesi, sıra ve oyun sonu |
-| [`OyunModu`](Source/MunoPoly/OyunModu.cpp) | Bağlanan oyuncuları karşılama |
-| [`KareVerisi`](Source/MunoPoly/KareVerisi.cpp) | Sahiplik, kira ve binalar |
-| [`TahtaDizici`](Source/MunoPoly/TahtaDizici.cpp) | 40 karelik tahtanın verisi ve dizilişi |
-| [`TekZar`](Source/MunoPoly/TekZar.cpp) | Fizik tabanlı zar |
-| [`KartGosterici`](Source/MunoPoly/KartGosterici.cpp) | Kart çekme animasyonu |
-| [`KameraYonetici`](Source/MunoPoly/KameraYonetici.cpp) | Tahta, zar ve piyon kameraları |
-| [`KurulumEkrani`](Source/MunoPoly/KurulumEkrani.cpp) | Kurulum ve oyun sonu ekranları |
-
-`SourceArt` klasöründeki Python betikleri kart destelerini, zar tablasını, parşömen dokusunu, melek kanadı amblemini ve elf binasını üretir.
-
-Proje MunoPoly adıyla başladı; C++ modülü bu adı hâlâ taşıyor.
-
-## Haklar
-
-Kaynak kod incelemeye açıktır, ancak bir açık kaynak lisansı verilmemiştir; tüm hakları saklıdır. Görüntülerdeki üçüncü taraf modeller (Paragon figürleri ve Fab paketleri) kendi sahiplerine aittir ve bu depoda yer almaz.
+The source code is available to read, but no open source license is granted. All rights reserved. Third-party models visible in the screenshots (Paragon characters and Fab packs) belong to their respective owners and are not part of this repository.
